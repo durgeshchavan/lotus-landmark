@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lotus Landmarks | Premium Living</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;700&family=Cormorant+Garamond:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <style>
+    /* GLOBAL */
+    :root {
+      --dark-bg: #0d1219;
+      --darker-bg: #080c12;
+      --card-bg: #141c26;
+      --accent: #7c6a53;
+      --accent-light: #a89981;
+      --accent-gold: #d4c4a9;
+      --text-light: #f8f9fa;
+      --text-muted: #b0b8c5;
+      --transition: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --border-radius: 16px;
+      --section-spacing: 80px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 0;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transition: width 1.2s ease;
+    }
+
+    .section-title:hover::after {
+      width: 150px;
+    }
+
+    .sub-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--accent-gold);
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .sub-section-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    section {
+      padding: var(--section-spacing) 8%;
+      opacity: 0;
+      transform: translateY(80px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 30px 8%;
+      background: rgba(13, 18, 25, 0.042);
+      backdrop-filter: blur(1px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 0px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      padding: 20px 8%;
+      background: rgba(13, 18, 25, 0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      letter-spacing: 1px;
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 45px;
+      list-style: none;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul a {
+      font-weight: 300;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+    }
+
+    nav ul a:hover {
+      color: var(--accent-gold);
+    }
+
+    nav ul li::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+      transition: width 0.6s ease;
+    }
+
+    nav ul li:hover::after {
+      width: 100%;
+    }
+
+    /* WHATSAPP & PHONE FLOATING ICONS */
+    .floating-icons {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 999;
+    }
+
+    .floating-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      animation: floatIcon 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .floating-icon.whatsapp {
+      background: #25D366;
+      animation-delay: 0.2s;
+    }
+
+    .floating-icon.phone {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      animation-delay: 0.4s;
+    }
+
+    .floating-icon:hover {
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-tooltip {
+      position: absolute;
+      right: 70px;
+      background: var(--card-bg);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .floating-icon:hover .floating-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @keyframes floatIcon {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* HERO - WITH IMAGE SLIDER */
+    .hero {
+      padding-top: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 120px;
+    }
+
+    .hero-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+
+    .hero-slide {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    /* Slide Images */
+    .hero-slide:nth-child(1) {
+      background-image: linear-gradient(rgba(13, 18, 25, 0.355), rgba(13, 18, 25, 0.7)), url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: linear-gradient(rgba(13, 18, 25, 0.355), rgba(13, 18, 25, 0.7)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: linear-gradient(rgba(13, 18, 25, 0.355), rgba(13, 18, 25, 0.7)), url('https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    }
+
+    .hero-slide:nth-child(4) {
+      background-image: linear-gradient(rgba(13, 18, 25, 0.355), rgba(13, 18, 25, 0.7)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom,
+          rgba(13, 18, 25, 0.2) 0%,
+          rgba(13, 18, 25, 0.4) 50%,
+          rgba(13, 18, 25, 0.8) 100%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text {
+      flex: 1;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: heroReveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      letter-spacing: -1px;
+    }
+
+    .hero-text h2 span {
+      color: var(--accent-gold);
+      font-weight: 400;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-text h2 span::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: right;
+      animation: underlineReveal 2s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-form {
+      flex: 0 0 450px;
+      background: rgba(20, 28, 38, 0.7);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      border: 0.5px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      transform: translateY(50px);
+      animation: heroReveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1s forwards;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: var(--accent-gold);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.4s ease;
+      font-weight: 300;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 5px 20px rgba(124, 106, 83, 0.1);
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all 0.4s ease;
+      font-weight: 300;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus+label,
+    .form-group input:not(:placeholder-shown)+label,
+    .form-group textarea:focus+label,
+    .form-group textarea:not(:placeholder-shown)+label {
+      top: -12px;
+      left: 12px;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      background: var(--dark-bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 35px;
+      background: transparent;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-align: center;
+      width: 100%;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(124, 106, 83, 0.2), transparent);
+      transition: left 0.6s ease;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(124, 106, 83, 0.2);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    /* Hero slider controls */
+    .hero-slider-controls {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 10;
+    }
+
+    .hero-slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .hero-slider-dot.active {
+      background: var(--accent-gold);
+      transform: scale(1.2);
+      box-shadow: 0 0 10px rgba(212, 196, 169, 0.5);
+    }
+
+    .hero-slider-dot:hover {
+      background: var(--accent-light);
+    }
+
+    /* ABOUT */
+    .about-content {
+      max-width: 900px;
+      position: relative;
+    }
+
+    .about-text {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .highlight {
+      color: var(--accent-gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.4rem;
+    }
+
+    /* PROJECTS - SEPARATE SECTIONS */
+    .project-section {
+      margin-bottom: 100px;
+    }
+
+    .project-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .projects-container {
+      position: relative;
+      padding: 20px 0 60px;
+      overflow: hidden;
+    }
+
+    .projects-track {
+      display: flex;
+      gap: 40px;
+      animation: slideInfinite 25s linear infinite;
+      padding: 20px 0;
+    }
+
+    .upcoming-projects-track {
+      animation: slideInfiniteReverse 30s linear infinite;
+    }
+
+    .project-card {
+      flex: 0 0 350px;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      height: 450px;
+      position: relative;
+      opacity: 0.9;
+    }
+
+    .project-card:hover {
+      opacity: 1;
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .ongoing-project-card {
+      border-top: 3px solid var(--accent);
+    }
+
+    .upcoming-project-card {
+      border-top: 3px solid var(--accent-light);
+    }
+
+    .project-card-image {
+      height: 200px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .project-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .project-card:hover .project-card-image img {
+      transform: scale(1.05);
+    }
+
+    .project-card-content {
+      padding: 25px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card-content h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .project-card-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .project-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .project-status {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .ongoing-status {
+      background: rgba(124, 106, 83, 0.2);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent);
+    }
+
+    .upcoming-status {
+      background: rgba(168, 153, 129, 0.1);
+      color: var(--accent-light);
+      border: 1px solid rgba(168, 153, 129, 0.3);
+    }
+
+    .project-details-btn {
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-address {
+      font-size: 0.8rem;
+      color: var(--accent-light);
+      margin-bottom: 5px;
+      font-style: italic;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .project-address i {
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .project-details-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-gold);
+      background: rgba(124, 106, 83, 0.1);
+    }
+
+    /* Continuous slider animation */
+    @keyframes slideInfinite {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-350px * 6 - 40px * 6));
+      }
+    }
+
+    @keyframes slideInfiniteReverse {
+      0% {
+        transform: translateX(calc(-350px * 6 - 40px * 6));
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .projects-container:hover .projects-track {
+      animation-play-state: paused;
+    }
+
+    /* Gradient overlay for infinite scroll effect */
+    .projects-container::before,
+    .projects-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 150px;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .projects-container::before {
+      left: 0;
+      background: linear-gradient(to right, var(--dark-bg), transparent);
+    }
+
+    .projects-container::after {
+      right: 0;
+      background: linear-gradient(to left, var(--dark-bg), transparent);
+    }
+
+    /* Progress bar for ongoing projects */
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .team-card {
+      background: rgba(20, 28, 38, 0.5);
+      padding: 50px 40px;
+      border-radius: var(--border-radius);
+      text-align: center;
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .team-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .team-card:hover {
+      transform: translateY(-15px);
+      border-color: var(--accent);
+      background: rgba(20, 28, 38, 0.7);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: linear-gradient(45deg, var(--accent), var(--accent-gold));
+      padding: 3px;
+      transition: all 0.6s ease;
+    }
+
+    .team-card:hover .team-img {
+      transform: scale(1.05);
+      border-color: var(--accent);
+    }
+
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .team-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .team-card p {
+      color: var(--accent);
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    /* INQUIRY */
+    .inquiry-form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(20, 28, 38, 0.7);
+      padding: 60px;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 60px 8%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--darker-bg);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    footer p {
+      opacity: 0.7;
+      transition: opacity 0.4s ease;
+    }
+
+    footer:hover p {
+      opacity: 1;
+    }
+
+    /* ANIMATIONS */
+    @keyframes underlineReveal {
+      0% {
+        transform: scaleX(0);
+        transform-origin: right;
+      }
+
+      50% {
+        transform: scaleX(1);
+        transform-origin: right;
+      }
+
+      51% {
+        transform-origin: left;
+      }
+
+      100% {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* PARALLAX ELEMENTS */
+    .parallax-element {
+      position: absolute;
+      z-index: 1;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .hero-text h2 {
+        font-size: 4rem;
+      }
+
+      .section-title {
+        font-size: 3rem;
+      }
+
+      .project-card {
+        flex: 0 0 300px;
+        height: 420px;
+      }
+
+      @keyframes slideInfinite {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(calc(-300px * 6 - 40px * 6));
+        }
+      }
+
+      @keyframes slideInfiniteReverse {
+        0% {
+          transform: translateX(calc(-300px * 6 - 40px * 6));
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 60px;
+      }
+
+      .hero-text h2 {
+        font-size: 3.5rem;
+      }
+
+      .hero-form {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .project-card {
+        flex: 0 0 280px;
+        height: 400px;
+      }
+
+      @keyframes slideInfinite {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(calc(-280px * 6 - 40px * 6));
+        }
+      }
+
+      @keyframes slideInfiniteReverse {
+        0% {
+          transform: translateX(calc(-280px * 6 - 40px * 6));
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .hero-slider-controls {
+        bottom: 20px;
+      }
+
+      .floating-icons {
+        right: 20px;
+        bottom: 20px;
+      }
+
+      .floating-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 20px 5%;
+      }
+
+      nav ul {
+        gap: 25px;
+      }
+
+      section {
+        padding: 100px 5%;
+      }
+
+      .hero-text h2 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .sub-section-title {
+        font-size: 2rem;
+      }
+
+      .hero-form,
+      .inquiry-form {
+        padding: 40px 30px;
+      }
+
+      .project-card {
+        flex: 0 0 250px;
+        height: 380px;
+      }
+
+      @keyframes slideInfinite {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(calc(-250px * 6 - 40px * 6));
+        }
+      }
+
+      @keyframes slideInfiniteReverse {
+        0% {
+          transform: translateX(calc(-250px * 6 - 40px * 6));
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .projects-track {
+        gap: 30px;
+      }
+
+      .floating-icons {
+        right: 15px;
+        bottom: 15px;
+      }
+
+      .floating-tooltip {
+        display: none;
+      }
+
+      .projects-container::before,
+      .projects-container::after {
+        width: 80px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero-text h2 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .sub-section-title {
+        font-size: 1.6rem;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        flex: 0 0 220px;
+        height: 350px;
+      }
+
+      @keyframes slideInfinite {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(calc(-220px * 6 - 30px * 6));
+        }
+      }
+
+      @keyframes slideInfiniteReverse {
+        0% {
+          transform: translateX(calc(-220px * 6 - 30px * 6));
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .projects-track {
+        gap: 20px;
+      }
+
+      .floating-icons {
+        right: 10px;
+        bottom: 10px;
+      }
+
+      .floating-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+      }
+
+      .projects-container::before,
+      .projects-container::after {
+        width: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="logo">
+      <i class="fas fa-spa"></i>
+      <span>Lotus Landmarks</span>
+    </div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#inquiry">Inquiry</a></li>
+    </ul>
+  </nav>
+
+  <!-- FLOATING WHATSAPP & PHONE ICONS -->
+  <div class="floating-icons">
+    <a href="https://wa.me/1234567890" target="_blank" class="floating-icon whatsapp">
+      <i class="fab fa-whatsapp"></i>
+      <span class="floating-tooltip">Chat with us on WhatsApp</span>
+    </a>
+    <a href="tel:+1234567890" class="floating-icon phone">
+      <i class="fas fa-phone-alt"></i>
+      <span class="floating-tooltip">Call us: +1 (234) 567-890</span>
+    </a>
+  </div>
+
+  <!-- HERO WITH IMAGE SLIDER -->
+  <section class="hero" id="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <!-- Parallax Elements -->
+    <div class="parallax-element" style="top: 20%; left: 5%; font-size: 3rem; opacity: 0.05;">◈</div>
+    <div class="parallax-element" style="top: 60%; right: 10%; font-size: 2rem; opacity: 0.03;">✦</div>
+    <div class="parallax-element" style="bottom: 30%; left: 15%; font-size: 4rem; opacity: 0.04;">◉</div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <h2>Discover <span>Luxury</span> Living with Lotus Landmarks</h2>
+  
+        <a href="#projects" class="btn" style="width: auto; padding: 16px 40px; margin-top: 20px;">Explore Our World</a>
+      </div>
+      <div class="hero-form">
+        <h3>Quick Inquiry</h3>
+        <form id="quick-inquiry">
+          <div class="form-group">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label for="email">Your Email</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder=" ">
+            <label for="phone">Phone Number</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="3" placeholder=" "></textarea>
+            <label for="message">Your Message</label>
+          </div>
+          <button type="submit" class="btn">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Hero Slider Controls -->
+    <div class="hero-slider-controls">
+      <div class="hero-slider-dot active" data-slide="0"></div>
+      <div class="hero-slider-dot" data-slide="1"></div>
+      <div class="hero-slider-dot" data-slide="2"></div>
+      <div class="hero-slider-dot" data-slide="3"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h3 class="section-title">About Us</h3>
+    <div class="about-content">
+      <p class="about-text">
+        At <span class="highlight">Lotus Landmarks</span>, we build more than spaces — we create lifestyles. Our
+        philosophy merges cutting-edge design, thoughtful planning, and enduring quality to deliver homes that elevate
+        your everyday living experience. With a commitment to sustainability and timeless elegance, we transform
+        architectural visions into living realities.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS - SEPARATE SECTIONS -->
+  <!-- PROJECTS - WITH YOUR REAL PROJECTS -->
+  <section id="projects">
+    <h3 class="section-title">Our Projects</h3>
+
+    <!-- ONGOING PROJECTS SECTION -->
+    <div class="project-section">
+      <h4 class="sub-section-title">Ongoing Projects</h4>
+
+      <div class="projects-container">
+        <div class="projects-track">
+          <!-- Yojangandha, Kothrud -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img src="/YOJANGANDHA/image.png" alt="Lotus Yojangandha">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Yojangandha</h4>
+              <p>Premium residences in the heart of Kothrud featuring modern amenities, sustainable design, and
+                breathtaking city views.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Kothrud, Pune, Maharashtra – 411038</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shalakha, Aundh -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img src="/SHALAKA/image.png" alt="Lotus Shalakha">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Shalakha</h4>
+              <p>Luxurious apartments in Wireless Colony, Aundh, offering premium amenities and sophisticated living
+                spaces.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Wireless Colony, Aundh, Pune, Maharashtra 411067</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seva, Kothrud -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img
+                src="/SEVA/image.png"
+                alt="Lotus Seva">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Seva</h4>
+              <p>Thoughtfully designed residences offering comfortable living spaces with modern amenities in the prime
+                location of Kothrud.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Kothrud, Pune, Maharashtra – 411038</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trident, Kothrud -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img src="/TRIDENT/image.png" alt="Lotus Trident">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Trident</h4>
+              <p>Signature project in Kothrud offering premium living spaces with attention to detail and modern
+                architectural design.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Kothrud, Pune, Maharashtra – 411038</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deepak Dev, Aundh -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img
+                src="/DEEPAK-DEV/image.png"
+                alt="Lotus Deepak Dev">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Deepak Dev</h4>
+              <p>Modern residences in Wireless Colony, Aundh, designed for contemporary living with all essential
+                amenities.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Wireless Colony, Aundh, Pune, Maharashtra 411067</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duplicate Ongoing Projects for Infinite Loop -->
+          <!-- Yojangandha (Duplicate) -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img src="/YOJANGANDHA/image.png" alt="Lotus Yojangandha">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Yojangandha</h4>
+              <p>Premium residences in the heart of Kothrud featuring modern amenities, sustainable design, and
+                breathtaking city views.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Kothrud, Pune, Maharashtra – 411038</span>
+              </div>
+              <div class="project-card-footer">
+              <span class="project-status ongoing-status">Ongoing</span>
+<a href="Yojangandha-Kothrud.html" class="project-details-btn">View Details</a> 
+              </div>
+            </div>
+          </div>
+
+          <!-- Shalakha (Duplicate) -->
+          <div class="project-card ongoing-project-card">
+            <div class="project-card-image">
+              <img src="/SHALAKA/image.png" alt="Lotus Shalakha">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Shalakha</h4>
+              <p>Luxurious apartments in Wireless Colony, Aundh, offering premium amenities and sophisticated living
+                spaces.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Wireless Colony, Aundh, Pune, Maharashtra 411067</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status ongoing-status">Ongoing</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPCOMING PROJECTS SECTION -->
+    <div class="project-section">
+      <h4 class="sub-section-title">Upcoming Projects</h4>
+
+      <div class="projects-container">
+        <div class="projects-track upcoming-projects-track">
+          <!-- Sahil and Alaknanda, Kothrud -->
+          <div class="project-card upcoming-project-card">
+            <div class="project-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Sahil and Alaknanda">
+            </div>
+            <div class="project-card-content">
+              <h4>Sahil & Alaknanda</h4>
+              <p>Twin tower residential project offering premium living spaces with modern amenities in the vibrant
+                Parshwanath Nagar area.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Parshwanath Nagar, Bibwewadi, Pune, Maharashtra 411037</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status upcoming-status">Coming Soon</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shrirang, Kothrud -->
+          <div class="project-card upcoming-project-card">
+            <div class="project-card-image">
+              <img
+                src="/SHRIRANG/image.png"
+                alt="Lotus Shrirang">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Shrirang</h4>
+              <p>Premium residential project in Bibwewadi offering modern living spaces with thoughtful design and
+                quality construction.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bibwewadi, Pune, Maharashtra 411037</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status upcoming-status">Coming Soon</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gera Terraces, Viman Nagar -->
+          <div class="project-card upcoming-project-card">
+            <div class="project-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Gera Terraces">
+            </div>
+            <div class="project-card-content">
+              <h4>Gera Terraces</h4>
+              <p>Exclusive residential development in Viman Nagar featuring terrace gardens and premium amenities for
+                modern urban living.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Gera Terraces, Central Lane, Clover Park, Viman Nagar, Pune, Maharashtra 411014</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status upcoming-status">Coming Soon</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duplicate Upcoming Projects for Infinite Loop -->
+          <!-- Sahil and Alaknanda (Duplicate) -->
+          <div class="project-card upcoming-project-card">
+            <div class="project-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Sahil and Alaknanda">
+            </div>
+            <div class="project-card-content">
+              <h4>Sahil & Alaknanda</h4>
+              <p>Twin tower residential project offering premium living spaces with modern amenities in the vibrant
+                Parshwanath Nagar area.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Parshwanath Nagar, Bibwewadi, Pune, Maharashtra 411037</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status upcoming-status">Coming Soon</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shrirang (Duplicate) -->
+          <div class="project-card upcoming-project-card">
+            <div class="project-card-image">
+              <img
+                src="/SHRIRANG/image.png"
+                alt="Lotus Shrirang">
+            </div>
+            <div class="project-card-content">
+              <h4>Lotus Shrirang</h4>
+              <p>Premium residential project in Bibwewadi offering modern living spaces with thoughtful design and
+                quality construction.</p>
+              <div class="project-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bibwewadi, Pune, Maharashtra 411037</span>
+              </div>
+              <div class="project-card-footer">
+                <span class="project-status upcoming-status">Coming Soon</span>
+                <button class="project-details-btn">View Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <h3 class="section-title">Our Leadership</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+            alt="Rohan Kapoor">
+        </div>
+        <h4>Rohan Kapoor</h4>
+        <p>Founder & CEO</p>
+        <p
+          style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; text-transform: none; letter-spacing: 0;">
+          Visionary leader with 20+ years in luxury real estate</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-img">
+          <img
+            src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+            alt="Ayesha Singh">
+        </div>
+        <h4>Ayesha Singh</h4>
+        <p>Head of Design</p>
+        <p
+          style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; text-transform: none; letter-spacing: 0;">
+          Award-winning architect with international acclaim</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-img">
+          <img
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+            alt="Arjun Verma">
+        </div>
+        <h4>Arjun Verma</h4>
+        <p>Project Director</p>
+        <p
+          style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; text-transform: none; letter-spacing: 0;">
+          Expert in luxury construction and project management</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY -->
+  <section id="inquiry">
+    <h3 class="section-title">Get In Touch</h3>
+    <div class="inquiry-form">
+      <form id="contact-form">
+        <div class="form-group">
+          <input type="text" id="contact-name" placeholder=" " required>
+          <label for="contact-name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="contact-email" placeholder=" " required>
+          <label for="contact-email">Your Email</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="contact-phone" placeholder=" ">
+          <label for="contact-phone">Phone Number</label>
+        </div>
+        <div class="form-group">
+          <textarea id="contact-message" rows="5" placeholder=" " required></textarea>
+          <label for="contact-message">Tell us about your interest</label>
+        </div>
+        <button type="submit" class="btn">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Lotus Landmarks — Crafted with Vision & Elegance • Where Architecture Meets Art</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Hero Image Slider
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('.hero-slider-dot');
+      let currentSlide = 0;
+      const totalSlides = heroSlides.length;
+
+      function showSlide(index) {
+        heroSlides.forEach(slide => slide.classList.remove('active'));
+        heroDots.forEach(dot => dot.classList.remove('active'));
+
+        heroSlides[index].classList.add('active');
+        heroDots[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      let slideInterval = setInterval(nextSlide, 5000);
+
+      function nextSlide() {
+        let nextIndex = (currentSlide + 1) % totalSlides;
+        showSlide(nextIndex);
+      }
+
+      heroDots.forEach(dot => {
+        dot.addEventListener('click', function () {
+          const slideIndex = parseInt(this.getAttribute('data-slide'));
+          showSlide(slideIndex);
+          clearInterval(slideInterval);
+          slideInterval = setInterval(nextSlide, 5000);
+        });
+      });
+
+      // Infinite continuous slider functionality
+      function setupInfiniteSliders() {
+        const tracks = document.querySelectorAll('.projects-track');
+
+        tracks.forEach(track => {
+          // Pause animation on hover
+          track.addEventListener('mouseenter', () => {
+            track.style.animationPlayState = 'paused';
+          });
+
+          track.addEventListener('mouseleave', () => {
+            track.style.animationPlayState = 'running';
+          });
+        });
+      }
+
+      setupInfiniteSliders();
+
+      // Intersection Observer for section animations
+      const sections = document.querySelectorAll('section');
+      const cards = document.querySelectorAll('.team-card');
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.classList.contains('team-card')) {
+              entry.target.style.transitionDelay = `${Math.random() * 0.3}s`;
+            }
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach(section => {
+        observer.observe(section);
+      });
+
+      cards.forEach(card => {
+        observer.observe(card);
+      });
+
+      // Parallax effect for elements
+      window.addEventListener('scroll', function () {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.parallax-element');
+
+        parallaxElements.forEach(el => {
+          const speed = 0.3;
+          const yPos = -(scrolled * speed);
+          el.style.transform = `translateY(${yPos}px)`;
+        });
+      });
+
+      // Form submission
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const btn = this.querySelector('.btn');
+          const originalText = btn.textContent;
+
+          btn.textContent = 'Sending...';
+          btn.style.opacity = '0.7';
+
+          setTimeout(() => {
+            btn.textContent = 'Sent Successfully!';
+            btn.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+            btn.style.color = '#4CAF50';
+            btn.style.borderColor = '#4CAF50';
+
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.style = '';
+              form.reset();
+            }, 2000);
+          }, 1000);
+        });
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Project details button click
+      const projectDetailBtns = document.querySelectorAll('.project-details-btn');
+
+      // Floating icons click
+      document.querySelectorAll('.floating-icon').forEach(icon => {
+        icon.addEventListener('click', function (e) {
+          if (this.classList.contains('phone')) {
+            // For demo purposes
+            alert('Calling +1 (234) 567-890...');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
